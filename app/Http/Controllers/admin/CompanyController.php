@@ -13,8 +13,8 @@ class CompanyController extends Controller
      */
     public function index()
     {
-        $companies = Company::first();
-        return view("admin.company.index",compact('companies'));
+        $company = Company::first();
+        return view("admin.company.index",compact('company'));
     }
 
     /**
@@ -100,6 +100,7 @@ class CompanyController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $company = Company::destroy($id);
+        return view("admin.company.index", compact("company"));
     }
 }

@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <!-- General CSS Files -->
   <link rel="stylesheet" href="/assets/css/app.min.css">
+  <link rel="stylesheet" href="/assets/bundles/summernote/summernote-bs4.css">
+   <link rel="stylesheet" href="/assets/bundles/select2/dist/css/select2.min.css">
   <!-- Template CSS -->
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/components.css">
@@ -183,6 +185,7 @@
       </footer>
     </div>
   </div>
+
   <!-- General JS Scripts -->
   <script src="/assets/js/app.min.js"></script>
   <!-- JS Libraies -->
@@ -195,10 +198,9 @@
   <script src="/assets/js/custom.js"></script>
   <script src="/assets/bundles/datatables/datatables.min.js"></script>
   <script src="/assets/bundles/datatables/DataTables-1.10.16/js/dataTables.bootstrap4.min.js"></script>
+    <script src="/assets/bundles/select2/dist/js/select2.full.min.js"></script>
+  <script src="/assets/bundles/summernote/summernote-bs4.js"></script>
   <script src="/assets/js/page/datatables.js"></script>
 </body>
-
-
-<!-- index.html  21 Nov 2019 03:47:04 GMT -->
 </html>
 

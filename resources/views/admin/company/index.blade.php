@@ -6,7 +6,7 @@
                 <div class="card">
                   <div class="card-header d-flex align-items-center justify-content-between">
                     <h4>Company</h4>
-                   @if (!$companies)
+                   @if (!$company)
                     <a class="btn btn-success" href="{{route("admin.company.create")}}">Add</a>
                    @endif
                   </div>
@@ -26,16 +26,25 @@
                           </tr>
                         </thead>
                         <tbody>
+                            @if ($company)
                             <tr>
-                                @if ($companies)
-                                <td>{{$companies->id}}</td>
-                                <td>{{$companies->name}}</td>
-                                <td>{{$companies->email}}</td>
-                                <td>{{$companies->phone}}</td>
-                               <td> <img class="w-20" src="/{{$companies->logo}}" alt="{{$companies->name}}"></td>
-                               <td><a href="{{route("admin.company.edit",$companies->id)}}" class="hover:cursor-pointer">Edit</a></td>
-                                @endif
+                                <td>{{$company->id}}</td>
+                                <td>{{$company->name}}</td>
+                                <td>{{$company->email}}</td>
+                                <td>{{$company->phone}}</td>
+                               <td> <img class="w-20" src="/{{$company->logo}}" alt="{{$company->name}}"></td>
+                               <td class="flex items-center gap-4"><a href="{{route("admin.company.edit",$company->id)}}" class="hover:cursor-pointer text-blue-700"><i class="fa-solid fa-pen-to-square"></i>Edit</a>
+                                <form action="{{route("admin.company.destroy",$company->id)}}" method="post">
+                                    @csrf
+                                    @method("delete");
+                                    <div class="text-red-700 mb-3">
+                                        <i class="fa-solid fa-trash"></i>
+                                        <input type="submit" value="Delete">
+                                        </div>
+                                </form>
+                            </td>
                             </tr>
+                            @endif
                         </tbody>
                       </table>
                     </div>

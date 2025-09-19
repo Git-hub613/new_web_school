@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\admin\ArticleController;
+use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\CompanyController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::resource("/admin/company",CompanyController::class)->names("admin.company");
+    Route::resource("/admin/category",CategoryController::class)->names("admin.category");
+    Route::resource("/admin/article",ArticleController::class)->names("admin.article");
 
 
 });

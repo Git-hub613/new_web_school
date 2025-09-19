@@ -46,7 +46,8 @@
                             </div>
                             <div class="my-2">
                                 <label for="logo">upload Image</label>
-                            <input type="file" name="logo" id="logo" class="form-control border rounded-md">
+                            <input type="file" onchange="document.querySelector('#upload-image').src=window.URL.createObjectURL(this.files[0])" name="logo" id="logo" class="form-control border rounded-md">
+                            <img src="/{{old("logo")}}" id="upload-image" class="w-28" alt="image-logo">
                             @error('image')
                             <span class="text-red-700">{{$message}}</span>
 
