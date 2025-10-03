@@ -3,14 +3,18 @@
 use App\Http\Controllers\admin\ArticleController;
 use App\Http\Controllers\admin\CategoryController;
 use App\Http\Controllers\admin\CompanyController;
+use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
 
 
+Route::get("/",[PageController::class,"home"])->name("home");
+Route::get("/category/{slug}",[PageController::class,"category"])->name("category");
+Route::get("/article/{slug}",[PageController::class,"article"])->name("article");
 
 Route::middleware('auth')->group(function () {
     Route::get('/admin/dashboard', function () {
